@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shonnan.ai: AI for business owners</title>
+<meta name="description" content="Copy-ready AI prompts and checks for business owners. Every fact checked. Every source named.">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#0b0f14;--bg2:#141b24;--ink:#f5f3ee;--muted:#9aa4b2;--accent:#ffb547;--line:#263140}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;padding:28px 18px 60px}
+main{max-width:620px;margin:0 auto}
+em{font-style:normal;color:var(--accent)}
+header{padding:8px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.handle{color:var(--muted);font-weight:600;letter-spacing:.02em}
+h1{font-size:34px;line-height:1.1;margin:10px 0 10px;letter-spacing:-.02em}
+.sub{color:#cfd5de}
+h3{font-size:13px;letter-spacing:.18em;color:var(--accent);margin:34px 0 14px}
+article{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.kick{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+h2{font-size:22px;margin:6px 0 6px}
+.how{color:#cfd5de}
+pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button,.reel{font-family:inherit;font-size:16px;font-weight:600;line-height:1;border-radius:999px;padding:12px 18px;text-decoration:none;cursor:pointer}
+button{background:var(--accent);color:#1a1205;border:0}
+.reel{color:var(--ink);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+.work{background:linear-gradient(135deg,#2a2012,var(--bg2));}
+footer{color:var(--muted);font-size:14px;margin-top:34px}
+</style></head>
+<body><main>
+<header>
+  <div class="handle">@shonnan.ai</div>
+  <h1>1 practical AI tool a day, <em>for business owners.</em></h1>
+  <p class="sub">Every fact checked. Every source named. Copy anything on this page, free.</p>
+</header>
+<h3>STEAL THIS</h3>
+
+  <article>
+    <div class="kick">PROMPT</div>
+    <h2>Sort a full inbox into 3 piles</h2>
+    <p class="how">Copy it into ChatGPT, then paste today&#x27;s emails under it.</p>
+    <pre id="t0">You are my inbox assistant. Below are today&#x27;s emails. Sort them into three groups: Reply today, Read later, Ignore. Put anything about money, deadlines or complaints at the top. For each Reply today email, write one line on what they want and a two-line draft reply in a polite, direct tone. Keep the whole summary under 150 words.</pre>
+    <div class="row"><button class="copy" data-target="t0">Copy prompt</button><a class="reel" href="https://www.instagram.com/reel/DgvoY19gi4c/">Watch the Reel</a></div>
+    <p class="note">Works on ChatGPT&#x27;s free plan (source: ChatGPT&#x27;s pricing page, checked 7 Dec 2026). Don&#x27;t paste anything confidential, and check the app&#x27;s data settings first.</p>
+  </article>
+<h3>WORK WITH ME</h3>
+<article class="work">
+  <h2>Want this set up for your business?</h2>
+  <p class="how">I set up AI automation, build custom tools and consult. Message me with the <b>Email</b> button on the Instagram profile, and say what you want to automate.</p>
+  <div class="row" style="margin-top:14px"><a class="reel" href="https://www.instagram.com/shonnan.ai/">Open the profile</a></div>
+</article>
+<footer>Content on this page and on @shonnan.ai is made with AI and approved by a person.</footer>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).innerText;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  });
+});
+</script>
+</body></html>

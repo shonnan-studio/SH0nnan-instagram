@@ -37,10 +37,18 @@ footer{color:var(--muted);font-size:14px;margin-top:34px}
 <h3>STEAL THIS</h3>
 
   <article>
+    <div class="kick">PROMPT</div>
+    <h2>Customer FAQ prompt</h2>
+    <p class="how">Paste it into any AI chat with 10 real questions your customers ask.</p>
+    <pre id="t0">Here are 10 questions my customers ask, in their own words: [paste]. Write a short, plain answer to each, the way I&#x27;d say it at the counter. Flag anything you&#x27;re unsure of.</pre>
+    <div class="row"><button class="copy" data-target="t0">Copy prompt</button><a class="reel" href="https://www.instagram.com/reel/Dg8Dd2nheZr/">Watch the Reel</a></div>
+    <p class="note">Fix anything that isn&#x27;t true before it goes on your website.</p>
+  </article>
+  <article>
     <div class="kick">CHECKLIST</div>
     <h2>Test your website&#x27;s contact form</h2>
     <p class="how">Do this once a month. A broken contact form fails silently.</p>
-    <pre id="t0">Open your site on your phone. Send yourself 1 enquiry. If it doesn&#x27;t hit your Gmail or Outlook inbox, fix the form before anything else on your website.</pre>
+    <pre id="t1">Open your site on your phone. Send yourself 1 enquiry. If it doesn&#x27;t hit your Gmail or Outlook inbox, fix the form before anything else on your small business website.</pre>
     <div class="row"><a class="reel" href="https://www.instagram.com/reel/DgxYQrSppYm/">Watch the Reel</a></div>
     
   </article>
@@ -48,8 +56,8 @@ footer{color:var(--muted);font-size:14px;margin-top:34px}
     <div class="kick">PROMPT</div>
     <h2>Sort a full inbox into 3 piles</h2>
     <p class="how">Copy it into ChatGPT, then paste today&#x27;s emails under it.</p>
-    <pre id="t1">You are my inbox assistant. Below are today&#x27;s emails. Sort them into three groups: Reply today, Read later, Ignore. Put anything about money, deadlines or complaints at the top. For each Reply today email, write one line on what they want and a two-line draft reply in a polite, direct tone. Keep the whole summary under 150 words.</pre>
-    <div class="row"><button class="copy" data-target="t1">Copy prompt</button><a class="reel" href="https://www.instagram.com/reel/DgvoY19gi4c/">Watch the Reel</a></div>
+    <pre id="t2">You are my inbox assistant. Below are today&#x27;s emails. Sort them into three groups: Reply today, Read later, Ignore. Put anything about money, deadlines or complaints at the top. For each Reply today email, write one line on what they want and a two-line draft reply in a polite, direct tone. Keep the whole summary under 150 words.</pre>
+    <div class="row"><button class="copy" data-target="t2">Copy prompt</button><a class="reel" href="https://www.instagram.com/reel/DgvoY19gi4c/">Watch the Reel</a></div>
     <p class="note">Works on ChatGPT&#x27;s free plan (source: ChatGPT&#x27;s pricing page, checked 7 Dec 2026). Don&#x27;t paste anything confidential, and check the app&#x27;s data settings first.</p>
   </article>
 <h3>WORK WITH ME</h3>
@@ -65,7 +73,8 @@ document.querySelectorAll('button.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var t=document.getElementById(b.dataset.target).innerText;
     var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1600)};
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+    var fail=function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.target));var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press and hold to copy'};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
   });
 });
 </script>
